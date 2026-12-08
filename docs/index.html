@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>FPO pooling and split-payment ledger app for collection centres · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for FPO and cooperative collection centres: record each member's deposit with weight, moisture and grade, pool deposits into lots, and split the sale proceeds back to members to the paisa, with a passbook per member.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="FPO pooling and split-payment ledger app for collection centres">
+<meta property="og:description" content="Weigh it, grade it, pool it, sell it, and pay every member exactly their share of the net — no paper slips, no rounding arguments.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">FPO pool ledger</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agriculture · India + Philippines</div>
+      <h1>FPO pooling and split-payment ledger app for collection centres</h1>
+      <p class="lede">Forty farmers bring forty bags of different weight, wetness and quality. The FPO sells them as one lot, pays transport and commission, and then has to hand every farmer exactly their share. This app keeps that book &mdash; from the weighbridge slip to the member&rsquo;s passbook &mdash; and makes the split add up to the paisa.</p>
+      <div class="who">
+        <span class="pill">FPO and cooperative collection-centre operators, and their members</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It replaces the paper slips at an FPO or cooperative collection centre with one book on one phone, in four steps that follow the produce.</p>
+        <p><strong>At the counter</strong>, the clerk records each member&rsquo;s deposit: the crop, the weight, the moisture-meter reading and the grade. Produce wetter than the standard is brought down to what it would weigh at the standard; produce above the rejection limit is refused on the spot. Each grade carries a share factor (A&nbsp;=&nbsp;100%, B&nbsp;=&nbsp;95% &hellip;). The figures used are <strong>frozen onto the slip</strong>, so changing the settings next week never rewrites last week&rsquo;s deposits.</p>
+        <p><strong>When there is enough to sell</strong>, the waiting deposits of one crop are pooled into a lot.</p>
+        <p><strong>When the buyer pays</strong>, the clerk enters the sale amount and the shared costs &mdash; flat amounts like transport, or a percentage like a commission &mdash; and sees the whole split before anything is saved. On settlement every member&rsquo;s passbook is credited with their share.</p>
+        <p><strong>Paying out</strong>, each payment to a member is its own passbook line, and advances given earlier (seed, fertiliser, cash) are recovered from the balance. The settlement sheet and any passbook can be copied as plain text for the notice board or the member&rsquo;s chat.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Farmer Producer Organisations and producer companies in India, and agricultural cooperatives in the Philippines, that aggregate members&rsquo; produce and sell it in bulk &mdash; and the members who want to see how their share was worked out.</p>
+
+        <h2>The arithmetic</h2>
+        <p>Moisture shrink, above the standard only, rounded to the nearest gram:</p>
+<pre><code>adjusted kg = gross kg &times; (100 &minus; moisture%) &divide; (100 &minus; standard%)</code></pre>
+        <p>Each deposit&rsquo;s claim on the lot is its <em>contribution units</em> = adjusted grams &times; grade factor. Then:</p>
+<pre><code>net to members = sale amount &minus; shared costs
+deposit share  = net &times; deposit units &divide; lot units</code></pre>
+        <p>Shares are in whole paise or centavos using the <strong>largest-remainder method</strong>: everyone gets the floor of their exact share, and the few left-over paise go one each to the largest fractions. The shares therefore always add up to the net exactly &mdash; no paisa is created or lost. All money is held as integers, never floating point.</p>
+
+        <h2>Worked example</h2>
+        <p>Standard moisture 14%; grades A&nbsp;=&nbsp;100%, B&nbsp;=&nbsp;95%. A lot of paddy sold for &#8377;40,000, less &#8377;1,500 transport and a 1.5% commission (&#8377;600): <strong>&#8377;37,900 to split</strong>.</p>
+        <table class="breakdown">
+          <thead><tr><th>Deposit</th><th class="num">Adjusted</th><th class="num">Units</th><th class="num">Share</th></tr></thead>
+          <tbody>
+            <tr><td>Lakshmi &mdash; 100 kg, 14%, A</td><td class="num">100.000 kg</td><td class="num">100,000,000</td><td class="num">&#8377;22,184.09</td></tr>
+            <tr><td>Ravi &mdash; 50 kg, 17%, B</td><td class="num">48.256 kg</td><td class="num">45,843,200</td><td class="num">&#8377;10,169.89</td></tr>
+            <tr><td>Lakshmi &mdash; 25 kg, 12%, A</td><td class="num">25.000 kg</td><td class="num">25,000,000</td><td class="num">&#8377;5,546.02</td></tr>
+            <tr class="total"><td>Lot</td><td class="num">173.256 kg</td><td class="num">170,843,200</td><td class="num">&#8377;37,900.00</td></tr>
+          </tbody>
+        </table>
+        <p>Ravi&rsquo;s 50 kg at 17% counts as 50 &times; 83 &divide; 86 = 48.256 kg. The exact shares come to &#8377;22,184.0846, &#8377;10,169.8943 and &#8377;5,546.0211; the floors leave one paisa over, and it goes to the largest fraction (Lakshmi&rsquo;s first deposit). Lakshmi&rsquo;s passbook is credited &#8377;27,730.11, Ravi&rsquo;s &#8377;10,169.89. This exact example is one of the app&rsquo;s tests.</p>
+
+        <h2>Rules it follows</h2>
+        <table class="breakdown">
+          <thead><tr><th>Rule</th><th>What the app does with it</th></tr></thead>
+          <tbody>
+            <tr><td>Producer Companies &mdash; Chapter XXIA, Companies Act, 2013 (India)</td><td>Keeps a per-member record of produce supplied and the amount paid for it, the basis on which a producer company deals with its members. It does not compute patronage bonus, dividends or limited returns.</td></tr>
+            <tr><td>Philippine Cooperative Code of 2008 (Republic Act No. 9520), administered by the Cooperative Development Authority</td><td>The same per-member record of marketing transactions for an agricultural cooperative. It does not compute interest on share capital or patronage refunds.</td></tr>
+            <tr><td>GST e-invoicing (India) and BIR invoicing (Philippines) on the bulk sale</td><td>Records the invoice number &mdash; and the IRN, if the sale was e-invoiced &mdash; against the lot. Whether a sale needs an e-invoice depends on the goods, their tax treatment and your turnover: check current rules. The app does not generate invoices.</td></tr>
+            <tr><td>Standard moisture, rejection limit, grade factors</td><td>User-editable parameters from your buyer&rsquo;s contract, the commodity specification or your bye-laws. The defaults (14%, 25%, A/B/C at 100/95/90%) are placeholders &mdash; check current rules for your crop.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or start an emulator:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/fpo-pooling-split-payment-ledger.git
+cd fpo-pooling-split-payment-ledger
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # every pooling, quality and passbook rule
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the phone holding members, deposits, lots and passbook lines. No account, no server, no sync, no analytics, no network calls. Settings has CSV exports of every deposit and every passbook line &mdash; copy them out now and then, because they are the only backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Counter slip</h3><p>Weight, moisture and grade in one sheet, with what the deposit will count for shown before it is saved.</p></div>
+        <div class="feat"><h3>Moisture and grade</h3><p>Dry-matter shrink above the standard, refusal above the limit, share factors per grade &mdash; frozen on each slip.</p></div>
+        <div class="feat"><h3>Pooled lots</h3><p>One crop per lot. Deposits can be taken back out until the lot is sold.</p></div>
+        <div class="feat"><h3>Split to the paisa</h3><p>Largest-remainder rounding, so members&rsquo; shares always equal the net proceeds.</p></div>
+        <div class="feat"><h3>Shared costs</h3><p>Flat or percentage-of-sale lines. Costs larger than the sale are refused &mdash; a loss is the board&rsquo;s decision.</p></div>
+        <div class="feat"><h3>Member passbook</h3><p>Deposits, payouts, payments and advances with a running balance. Overpayments are refused; extra money is an advance.</p></div>
+        <div class="feat"><h3>Reversible settlement</h3><p>A wrong sale figure can be reversed and settled again; payments already made stay on record.</p></div>
+        <div class="feat"><h3>Plain-text and CSV</h3><p>Settlement sheet, passbook and full CSV exports for the notice board, the member and the accountant.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> There is <strong>no cloud sync and no backend</strong>: the book lives on one phone, two clerks cannot keep it at once, and if the phone is lost the book goes with it. The CSV export is the only backup.</p>
+        <p>It <strong>does not move money</strong> &mdash; payouts and payments are records of what you pay through your own cash, bank, UPI or GCash. It <strong>does not raise invoices</strong> or talk to any government portal.</p>
+        <p>It is <strong>not an accounting package or a statutory register</strong>. It does not compute dividends, patronage bonus or refunds, interest, or taxes, does not handle warehouse receipts, stock losses in storage, or price differentials between grades beyond a single share factor, and does not keep the share-capital register.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
